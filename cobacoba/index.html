@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b81">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow: hidden;
+    /* Background foto */
+    background: url("background.jpeg") no-repeat center center/cover;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5); /* efek gelap */
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.container {
+    background: rgba(255,255,255,0.2);
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+button {
+    margin-top: 10px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff6b81;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff6b81;
+    color: white;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🎉 Happy Birthday Sayang Kuuuu🎂</h1>
+    <p>Semoga harimu penuh kebahagiaan 💖</p>
+
+    <button onclick="playMusic()">Putar Musik 🎵</button><br>
+    <button onclick="showPassword()">Lihat Foto 📸</button>
+    <button onclick="goToucapan()">Ucapan Spesial 💌</button>
+    <button onclick="goToHadiah()">Pilih Hadiah 🎁</button>
+
+    <div id="passwordBox" style="display:none; margin-top:15px;">
+        <input type="password" id="password" placeholder="Masukkan Password">
+        <br><br>
+        <button onclick="checkPassword()">Masuk 🔓</button>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="musik.mp4" type="audio/mpeg">
+</audio>
+
+<script>
+function goToucapan() {
+    window.location.href = "ucapan.html";
+}
+</script>
+
+<script>
+function goToHadiah() {
+    window.location.href = "hadiah.html";
+}
+</script>
+
+<script>
+// 🔒 Proteksi halaman
+if (localStorage.getItem("accessGranted") !== "true") {
+    window.location.href = "index.html";
+}
+
+let music = document.getElementById("music");
+
+// Pastikan musik lanjut tanpa delay
+window.addEventListener("load", () => {
+    if (localStorage.getItem("musicPlaying") === "true") {
+        music.currentTime = localStorage.getItem("musicTime") || 0;
+        music.play();
+    }
+});
+// Simpan posisi musik terus menerus
+setInterval(() => {
+    if (!music.paused) {
+        localStorage.setItem("musicTime", music.currentTime);
+    }
+}, 1000);
+
+function showPassword() {
+    document.getElementById("passwordBox").style.display = "block";
+}
+
+// GANTI PASSWORD DI SINI
+const correctPassword = "011124";
+
+function checkPassword() {
+    let input = document.getElementById("password").value;
+
+    if (input === correctPassword) {
+        localStorage.setItem("accessGranted", "true");
+        window.location.href = "gallery.html";
+    } else {
+        alert("Password salah 😢");
+    }
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>

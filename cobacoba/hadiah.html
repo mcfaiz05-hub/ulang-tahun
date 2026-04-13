@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilih Hadiah 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    margin: 10px auto;
+    padding: 15px;
+    border-radius: 15px;
+    max-width: 300px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.selected {
+    border: 2px solid white;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #6c5ce7;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎁 Pilih Hadiah</h1>
+
+<div class="container">
+
+    <div class="card" onclick="selectGift('Coklat 🍫')">🍫 Coklat</div>
+    <div class="card" onclick="selectGift('Mixue 🍧')">🍧 Mixue</div>
+    <div class="card" onclick="selectGift('Keliling Kota 🛵')">🛵 Keliling Kota</div>
+    <div class="card" onclick="selectGift('Makan Bareng 🍽️')">🍽️ Makan Bareng</div>
+
+    <button onclick="sendWhatsApp()">Kirim ke WhatsApp 💌</button>
+    <br>
+    <button onclick="goBack()">Kembali</button>
+
+</div>
+
+<audio id="music" loop>
+    <source src="musik.mp4" type="audio/mpeg">
+</audio>
+
+<script>
+// 🔒 Proteksi
+if (localStorage.getItem("accessGranted") !== "true") {
+    window.location.href = "index.html";
+}
+
+// 🎵 Musik lanjut
+let music = document.getElementById("music");
+// Pastikan musik lanjut tanpa delay
+window.addEventListener("load", () => {
+    if (localStorage.getItem("musicPlaying") === "true") {
+        music.currentTime = localStorage.getItem("musicTime") || 0;
+        music.play();
+    }
+});
+// Simpan posisi musik terus menerus
+setInterval(() => {
+    if (!music.paused) {
+        localStorage.setItem("musicTime", music.currentTime);
+    }
+}, 1000);
+
+let selectedGift = "";
+
+function selectGift(gift) {
+    selectedGift = gift;
+
+    document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
+    event.target.classList.add("selected");
+}
+
+// GANTI NOMOR WA KAMU (pakai 62 tanpa 0)
+const nomorWA = "6282163875886";
+
+function sendWhatsApp() {
+    if (selectedGift === "") {
+        alert("Pilih hadiah dulu ya 😄");
+        return;
+    }
+
+    let pesan = `Aku pilih hadiah: ${selectedGift} 🎁💖`;
+    let url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+
+    window.open(url, "_blank");
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ucapan Spesial 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 700px;
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+p {
+    line-height: 1.8;
+    min-height: 120px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #ff6b81;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* LOVE ANIMATION */
+.love {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>💌 Untuk si mengkek ku aisyah</h1>
+
+    <p id="text1"></p>
+    <p id="text2"></p>
+
+    <button onclick="goBack()">Kembali 🎁</button>
+</div>
+
+<audio id="music" loop>
+    <source src="musik.mp4" type="audio/mpeg">
+</audio>
+
+<script>
+// 🔒 Proteksi
+if (localStorage.getItem("accessGranted") !== "true") {
+    window.location.href = "index.html";
+}
+
+// 🎵 Musik lanjut
+let music = document.getElementById("music");
+window.onload = function () {
+    if (localStorage.getItem("musicPlaying") === "true") {
+        music.play();
+    }
+    typeText();
+}
+
+
+// 💌 Typing Effect
+const msg1 = "Selamat ulang tahun, sayangku 🎂✨ Di hari istimewa ini, mas hanya ingin adek tahu betapa berharganya adek dalam hidup mamas. Adek bukan hanya seseorang yang mas cintai, tapi juga tempat ternyaman untuk pulang, tempat di mana mas bisa menjadi diri mas sendiri tanpa takut dihakimi. Terima kasih sudah hadir dan mewarnai hidup mas dengan kebahagiaan yang sederhana tapi sangat berarti. Bersama adek, segala hal terasa lebih indah, bahkan hal kecil sekalipun menjadi istimewa.";
+const msg2 = "Mas berdoa semoga di setiap langkah hidup adek selalu dipenuhi kebahagiaan, kesehatan, dan kesuksesan. Mas mungkin tidak selalu sempurna, tapi mas akan selalu berusaha menjadi yang terbaik untuk adek, menemani setiap proses adek, dan menggenggam tangan adek dalam keadaan apa pun. Semoga kita bisa terus bersama, melewati waktu demi waktu, dan menua dengan cinta yang sama seperti hari ini bahkan lebih besar lagi. Mas mencintai adek, hari ini, esok, dan selamanya 💖💖";
+
+function typeEffect(text, elementId, speed, callback) {
+    let i = 0;
+    function typing() {
+        if (i < text.length) {
+            document.getElementById(elementId).innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        } else if (callback) {
+            callback();
+        }
+    }
+    typing();
+}
+
+function typeText() {
+    typeEffect(msg1, "text1", 30, function() {
+        typeEffect(msg2, "text2", 30);
+    });
+}
+
+// ❤️ Love jatuh
+function createLove() {
+    let love = document.createElement("div");
+    love.classList.add("love");
+    love.innerHTML = "❤️";
+    love.style.left = Math.random() * 100 + "vw";
+    love.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(love);
+
+    setTimeout(() => {
+        love.remove();
+    }, 5000);
+}
+
+setInterval(createLove, 300);
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
